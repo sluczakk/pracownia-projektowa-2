@@ -78,7 +78,7 @@ async function createContainer(language) {
       // ograniczenia bezpieczenstwa
       "--network", "none", // brak sieci
       "--memory", "256m", // limit ram 256mb
-      "--cpus", "2", // maksymalnie 2 rdzenie procesora
+      "--cpus", "1", // maksymalnie 1 rdzen procesora
       "--security-opt", "no-new-privileges", // blokada zwiększania uprawnień
       "--pids-limit", "64", // limit 64 procesow/watkow
       "--cap-drop", "ALL", // odebranie wszystkich specjalnych uprawnien administratora
