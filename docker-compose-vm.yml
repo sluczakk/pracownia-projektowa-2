@@ -1,0 +1,65 @@
+services:
+  frontend:
+    image: sluczakk/rce-frontend:latest
+    container_name: rce-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    image: sluczakk/rce-backend:latest
+    container_name: rce-backend
+    expose:
+      - "3000"
+    volumes:
+      - ./backend/temp:/app/temp
+      - sqlite-data:/home/data
+      - /var/run/docker.sock:/var/run/docker.sock
+    # SMTP_*, MAIL_FROM, APP_URL - plik .env obok tego pliku na serwerze (kopiowany recznie, nie przez git/obraz)
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - DATABASE_PATH=/home/data/database_testerumiejetnosciprogramowania.sqlite
+      - HOST_TEMP_PATH=${PWD:?}/backend/temp
+      - PYTHON_IMAGE=sluczakk/runcode-python:latest
+      - JAVA_IMAGE=sluczakk/runcode-java:latest
+      - CPP_IMAGE=sluczakk/runcode-cpp:latest
+    restart: unless-stopped
+
+  runcode-python:
+    image: sluczakk/runcode-python:latest
+    container_name: runcode-python
+    entrypoint: ["true"]
+
+  runcode-java:
+    image: sluczakk/runcode-java:latest
+    container_name: runcode-java
+    entrypoint: ["true"]
+
+  runcode-cpp:
+    image: sluczakk/runcode-cpp:latest
+    container_name: runcode-cpp
+    entrypoint: ["true"]
+
+  tag-runner-images:
+    image: docker:cli
+    container_name: rce-tag-runner-images
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: >
+      sh -c "
+      docker tag sluczakk/runcode-python:latest runcode-python:latest &&
+      docker tag sluczakk/runcode-java:latest runcode-java:latest &&
+      docker tag sluczakk/runcode-cpp:latest runcode-cpp:latest
+      "
+    depends_on:
+      - runcode-python
+      - runcode-java
+      - runcode-cpp
+    restart: "no"
+
+volumes:
+  sqlite-data:

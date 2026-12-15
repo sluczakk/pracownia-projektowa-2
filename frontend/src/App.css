@@ -1,0 +1,952 @@
+/* style calej aplikacji (import w main.jsx) */
+
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap');
+
+/* ======== kolory i czcionki ======== */
+
+:root {
+  --accent:         #ef4444;
+  --accent-bright:  #ff5a5a;
+  --accent-glow:    rgba(239, 68, 68, 0.18);
+  --accent-dim:     rgba(239, 68, 68, 0.10);
+
+  --bg-base:        #0b0d12;
+  --bg-panel:       #13161e;
+  --bg-header:      #181c27;
+  --bg-input:       #0e1018;
+
+  --border:         #1f2736;
+  --border-lit:     #2d3a50;
+
+  --text:           #e5e7eb;
+  --text-light:     #d1d5db;
+  --text-primary:   #f0f2f6;
+  --text-secondary: #8a97aa;
+  --text-muted:     #3d4a5a;
+
+  --green-text:     #86efac;
+  --red-text:       #fca5a5;
+  --green-dim:      rgba(74, 222, 128, 0.12);
+  --yellow-dim:     rgba(253, 230, 138, 0.12);
+  --red-dim:        rgba(239, 68, 68, 0.12);
+
+  --font-body: Inter, Arial, sans-serif;
+  --font-ui:   'Syne', sans-serif;
+  --font-mono: 'Space Mono', Consolas, Monaco, "Courier New", monospace;
+}
+
+/* ======== podstawy ======== */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 18px;
+  /* procent: liczony raz (26px) i dziedziczony w px przez wszystkie elementy */
+  line-height: 145%;
+  letter-spacing: 0.18px;
+  /* paski przewijania itp. w kolorach systemu */
+  color-scheme: light dark;
+  /* renderowanie czcionek */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (max-width: 1024px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  /* tlo w kropki */
+  background-image: radial-gradient(circle, #1a2030 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--text);
+  font-family: var(--font-body);
+  overflow-x: auto;
+}
+
+h1 {
+  letter-spacing: -1.68px;
+}
+
+h2 {
+  line-height: 118%;
+  letter-spacing: -0.24px;
+}
+
+p {
+  margin: 0;
+}
+
+.app {
+  min-height: 100vh;
+  min-width: 1200px;
+}
+
+/* ======== elementy uzywane w wielu miejscach ======== */
+
+/* karta: ciemne tlo z ramka */
+.panel,
+.exercise-card,
+.exercise-details-card,
+.stat-tile,
+.login-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+/* czerwony przycisk */
+.login-btn,
+.login-button,
+.run-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.login-btn:hover,
+.login-button:hover,
+.run-button:hover {
+  background: var(--accent-bright);
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.45);
+  transform: translateY(-1px);
+}
+
+/* jasny pasek przesuwany po przycisku przy najechaniu */
+.login-btn,
+.login-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.login-btn::before,
+.login-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  transition: left 0.4s ease;
+}
+
+.login-btn:hover::before,
+.login-button:hover::before {
+  left: 150%;
+}
+
+/* ciemny przycisk / lista wyboru */
+.language-select,
+.upload-button {
+  height: 38px;
+  background: var(--bg-input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.language-select:hover,
+.language-select:focus,
+.upload-button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+/* czerwona linia pod tytulem strony */
+.exercise-page-header::after,
+.login-title::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+/* ======== gorny pasek ======== */
+
+.navbar {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  background: rgba(11, 13, 18, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 0 var(--accent-glow), 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* cienka czerwona linia na gorze paska */
+.navbar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 40%, transparent 100%);
+  opacity: 0.6;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.logo {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.nav-link {
+  position: relative;
+  padding: 6px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+}
+
+/* podkreslenie: 0 -> 100% szerokosci przy najechaniu i na aktywnej stronie */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* "active" dodaje NavLink */
+.nav-link.active {
+  padding: 6px 10px;
+  background: var(--accent-dim);
+  border-radius: 8px;
+  color: var(--text-primary);
+}
+
+.login-btn {
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.user-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.user-email {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.logout-btn {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 9px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+/* ======== edytor kodu (CodeRunner) ======== */
+
+/* edytor po lewej, wynik i bledy po prawej */
+.main-layout {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+  min-height: calc(100vh - 64px); /* 64px = wysokosc gornego paska */
+}
+
+.panel {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: border-color 0.2s ease;
+  position: relative;
+}
+
+.panel:hover {
+  border-color: var(--border-lit);
+}
+
+.left-panel {
+  flex: 1.2;
+  min-width: 650px;
+  min-height: 720px;
+}
+
+.right-column {
+  flex: 1;
+  min-width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.output-panel {
+  flex: 1;
+  min-height: 420px;
+}
+
+.error-panel {
+  flex: 0.42;
+  min-height: 180px;
+}
+
+.panel-header {
+  min-height: 64px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-header h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-select {
+  padding: 0 12px;
+  outline: none;
+}
+
+.upload-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+}
+
+/* label nie ma disabled - sprawdzamy input w srodku */
+.upload-button:has(input:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.run-button {
+  height: 38px;
+  padding: 0 18px;
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.run-button:disabled {
+  background: #7f1d1d;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.6;
+}
+
+.editor-wrapper {
+  flex: 1;
+  min-height: 0; /* pozwala elementowi flex byc mniejszym niz zawartosc */
+}
+
+.output-area,
+.error-area {
+  flex: 1;
+  margin: 0;
+  padding: 18px 16px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--bg-panel);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.output-area { color: var(--text); }
+.error-area  { color: var(--red-text); }
+
+/* paski przewijania (tylko Chrome, Edge, Safari) */
+.output-area::-webkit-scrollbar,
+.error-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.output-area::-webkit-scrollbar-track,
+.error-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.output-area::-webkit-scrollbar-thumb,
+.error-area::-webkit-scrollbar-thumb {
+  background: var(--border-lit);
+  border-radius: 3px;
+}
+
+.output-area::-webkit-scrollbar-thumb:hover,
+.error-area::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* waski ekran: panele jeden pod drugim */
+@media (max-width: 900px) {
+  .main-layout {
+    flex-direction: column;
+  }
+
+  .left-panel,
+  .right-column,
+  .output-panel,
+  .error-panel {
+    min-width: unset;
+    min-height: unset;
+  }
+
+  .app {
+    min-width: 0;
+  }
+}
+
+/* ======== strony z trescia (zadania, uzytkownicy, profil) ======== */
+
+.exercise-page {
+  padding: 24px;
+  color: var(--text);
+}
+
+.exercise-page-header {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  position: relative;
+  width: fit-content; /* linia pod tytulem ma szerokosc tytulu */
+}
+
+.exercise-page-header::after {
+  bottom: 0;
+}
+
+.exercise-page-header h1,
+.exercise-details-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.back-button {
+  margin-bottom: 16px;
+  background: var(--bg-header);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.back-button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  color: var(--text-primary);
+}
+
+/* ======== lista zadan ======== */
+
+.exercise-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+/* dwie klasy, zeby nadpisac padding z .login-input */
+.login-input.exercise-search {
+  flex: 1;
+  height: 38px;
+  padding: 0 14px;
+}
+
+.exercise-count {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.exercise-empty {
+  color: var(--text-secondary);
+}
+
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* cala karta jest przyciskiem */
+.exercise-card {
+  width: 100%;
+  padding: 18px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* blysk przesuwany po karcie przy najechaniu */
+.exercise-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.02), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.exercise-card:hover::before {
+  left: 150%;
+}
+
+.exercise-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px var(--accent-dim), 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.exercise-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-light);
+}
+
+/* ======== naglowek zadania (ExerciseHeader) ======== */
+
+.exercise-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.title-with-icons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-icons {
+  display: flex;
+  gap: 6px;
+}
+
+.language-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  padding: 2px;
+  transition: all 0.2s ease;
+}
+
+.language-icon:hover {
+  transform: scale(1.1);
+}
+
+.language-icon.unsolved {
+  filter: grayscale(100%) opacity(0.5);
+  border: 2px solid transparent;
+}
+
+.language-icon.solved {
+  border: 2px solid #4ade80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.25);
+}
+
+/* poziom trudnosci; klasa difficulty-easy / -medium / -hard */
+.difficulty-badge {
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.difficulty-easy {
+  background: var(--green-dim);
+  color: var(--green-text);
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.12);
+}
+
+.difficulty-medium {
+  background: var(--yellow-dim);
+  color: #fde68a;
+  box-shadow: 0 0 8px rgba(253, 230, 138, 0.12);
+}
+
+.difficulty-hard {
+  background: var(--red-dim);
+  color: var(--red-text);
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.12);
+}
+
+/* ======== szczegoly zadania ======== */
+
+.exercise-details-card {
+  padding: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.exercise-solved-languages {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.exercise-full-description {
+  margin-top: 18px;
+  white-space: pre-wrap; /* zachowuje nowe linie z opisu */
+  line-height: 1.7;
+  color: var(--text-light);
+}
+
+/* ======== logowanie, rejestracja, reset hasla (AuthCard) ======== */
+
+.login-page {
+  min-height: calc(100vh - 64px); /* 64px = wysokosc gornego paska */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease;
+}
+
+.login-card:hover {
+  border-color: var(--border-lit);
+}
+
+.login-header {
+  padding: 20px 24px;
+  background: var(--bg-header);
+  border-bottom: 1px solid var(--border);
+}
+
+.login-title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  width: fit-content;
+  position: relative;
+}
+
+/* -21px = na dolnej krawedzi naglowka karty */
+.login-title::after {
+  bottom: -21px;
+}
+
+.login-form,
+.login-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  outline: none;
+  background: var(--bg-input);
+  color: var(--text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-input::placeholder {
+  color: var(--text-muted);
+}
+
+.login-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.login-button {
+  padding: 13px 16px;
+  font-size: 13px;
+}
+
+.login-error {
+  margin-top: 4px;
+  color: var(--red-text);
+  font-size: 13px;
+  text-align: center;
+}
+
+.login-success {
+  margin-top: 4px;
+  color: var(--green-text);
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.login-footer {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.login-link {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.login-link:hover {
+  color: var(--accent-bright);
+}
+
+/* ======== profil ======== */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.profile-section-title {
+  margin: 0 0 14px;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-label {
+  color: var(--text-secondary);
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.profile-success {
+  margin-top: 10px;
+  color: var(--green-text);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* tabela historii rozwiazan i tabela uzytkownikow */
+.profile-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-table th,
+.profile-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-table th {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* naglowki tabeli uzytkownikow - klikniecie sortuje */
+.sortable-th {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable-th:hover {
+  color: var(--text-primary);
+}
+
+.sort-arrow {
+  display: inline-block;
+  width: 1.2em;
+  text-align: right;
+}
+
+/* visibility zamiast display - ukryta strzalka zajmuje miejsce */
+.sort-arrow.hidden {
+  visibility: hidden;
+}
+
+/* ======== profil innego uzytkownika ======== */
+
+.profile-back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.profile-back-link:hover {
+  color: var(--accent-bright);
+}
+
+.profile-subtitle {
+  margin-top: 6px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.stat-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* wyrozniony kafelek z liczba rozwiazanych zadan */
+.stat-tile-main {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-dim), 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums; /* cyfry o rownej szerokosci */
+}
+
+.stat-tile-main .stat-value {
+  color: var(--accent-bright);
+}
+
+.stat-of {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.stat-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 700px) {
+  .stat-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/build
+node_modules
+temp
+data
+npm-debug.log
+
+.git
+.gitignore
+.env
+Dockerfile
+docker-compose.yml
+compose.yaml
+npm-debug.log
