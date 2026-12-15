@@ -4,10 +4,10 @@ import API_BASE_URL from "../config";
 // - dokleja token zalogowanego uzytkownika (publiczne sciezki go ignoruja)
 // - zwraca JSON z odpowiedzi
 // - przy bledzie rzuca Error z komunikatem z backendu (err.message)
-export async function request(path, { method = "GET", body, headers = {} } = {}) {
+export async function request(path, { method = "GET", body, headers: extraHeaders = {} } = {}) {
   const token = localStorage.getItem("token");
 
-  const headers = {};
+  const headers = { ...extraHeaders }; // naglowki od wywolujacego (np. X-Run-Session)
   if (token) headers.Authorization = `Bearer ${token}`; // wysylamy token jezeli zalogowany
   if (body) headers["Content-Type"] = "application/json"; // wysylamy cialo jako json
 
